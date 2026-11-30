@@ -301,7 +301,10 @@ function Notifications(Q) {
                     Notis.push(
                         <div className={Notifications_S.DropBox} key={"OT" + i}>
                             <div className={`${Notifications_S.Drop} ${theTheme_B}`}>
-                                <FadingText Active={true} LabelA={<><b>{OT[i].goal}</b></>} LabelB={theDay + (OT[i].time ? " " + OT[i].time : null)} FadeTime={1500} />
+                                <FadingText Active={true}
+                                    LabelA={<><b>{OT[i].goal}</b></>}
+                                    LabelB={theDay + (OT[i].time ? " " + OT[i].time : "")}
+                                    FadeTime={1500} />
                             </div>
                         </div>
                     );
