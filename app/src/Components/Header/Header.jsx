@@ -276,7 +276,9 @@ function Notifications(Q) {
 
             if (OT.length > 0) {
                 OT = TurnIntoArray(Array.from(new Set(OT.map(item => JSON.stringify(item)))).map(string => JSON.parse(string)));
-                OT = ReorderTasks(OT);
+                if (T === "Today" || T === "Tomorrow") {
+                    OT = ReorderTasks(OT);
+                }
             }
             if (OR.length > 0) {
                 OR = TurnIntoArray(Array.from(new Set(OR.map(item => JSON.stringify(item)))).map(string => JSON.parse(string)));
