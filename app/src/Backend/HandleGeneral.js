@@ -1,3 +1,25 @@
+//Checks if provided value represents public mode
+//M = Mode value
+function isPublic(M) {
+    if (M == 0 || M == "Public" || M == "public") {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+//Checks if provided value represents private mode
+//M = Mode value
+function isPrivate(M) {
+    if (M == 1 || M == "Private" || M == "private") {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
 //Return varaible placed into an array if it isn't an array already
 //A = Variable that may be an array
 function TurnIntoArray(A) {
@@ -119,6 +141,7 @@ function Convert_JSON_LabelLinks_TO_Array(j) {
 }
 
 export {
+    isPublic, isPrivate,
     TurnIntoArray, Wait, RandomNumber_Int, RandomNumber_Float, RandomColor, Capitalize,
     ArraysEqual, Exists_String, Convert_JSON_LabelLinks_TO_Array, isStringInteger, isStringDouble
 };

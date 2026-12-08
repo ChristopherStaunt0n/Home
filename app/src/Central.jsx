@@ -25,6 +25,8 @@ import Footer_S from "./Styles/Footer.module.css";
 
 import { PickADay } from "./Components/Body/UI/PopUps.jsx";
 
+import { GetObjectives } from "./Backend/HandleObjectives.js";
+
 //Homepage
 export default function House(Q) {
 
@@ -118,6 +120,9 @@ export default function House(Q) {
                 unsavedElse: structuredClone(RC(UnsavedElse))
             });
             (async () => {
+                let testGO = await GetObjectives(Mode, "2026-11-01", "2026-11-29");
+                console.log("HandleObjectives Run Complete!:", testGO);
+
                 let currentThemes = await GetCurrentThemes();
                 let newPublicTheme = await GetTheme(currentThemes, 0);
                 let newPrivateTheme = await GetTheme(currentThemes, 1);
